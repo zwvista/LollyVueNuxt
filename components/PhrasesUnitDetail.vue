@@ -1,13 +1,13 @@
 <template>
   <v-dialog v-model="showDialog" max-width="750px">
     <v-card class="p-2">
-      <v-text-field label="ID" type="text" v-model="item.ID" disabled />
-      <v-select label="UNIT" :items="settingsService.units" item-title="label" v-model="item.UNIT" />
-      <v-select label="PART" :items="settingsService.parts" item-title="label" v-model="item.PART" />
-      <v-text-field label="SEQNUM" type="text" v-model="item.SEQNUM" />
-      <v-text-field label="PHRASEID" type="text" v-model="item.PHRASEID" disabled />
-      <v-text-field label="PHRASE" type="text" v-model="item.PHRASE" />
-      <v-text-field label="TRANSLATION" type="text" v-model="item.TRANSLATION" />
+      <v-text-field label="id" type="text" v-model="item.id" disabled />
+      <v-select label="unit" :items="settingsService.units" item-title="label" v-model="item.unit" />
+      <v-select label="part" :items="settingsService.parts" item-title="label" v-model="item.part" />
+      <v-text-field label="seqnum" type="text" v-model="item.seqnum" />
+      <v-text-field label="phraseid" type="text" v-model="item.phraseid" disabled />
+      <v-text-field label="phrase" type="text" v-model="item.phrase" />
+      <v-text-field label="translation" type="text" v-model="item.translation" />
       <v-card-actions>
         <v-spacer />
         <v-btn variant="elevated" color="info" @click="showDialog=false">Cancel</v-btn>
@@ -28,12 +28,12 @@
 
   const showDialog = defineModel();
   const {id} = defineProps({id: Number});
-  const itemOld = phrasesUnitService.value.unitPhrases.find(value => value.ID === id);
+  const itemOld = phrasesUnitService.value.unitPhrases.find(value => value.id === id);
   const item = ref(itemOld ? Object.create(itemOld) as MUnitPhrase : phrasesUnitService.value.newUnitPhrase());
 
   const save = async () => {
-    item.value.PHRASE = settingsService.value.autoCorrectInput(item.value.PHRASE);
-    await (item.value.ID ? phrasesUnitService.value.update(item.value) : await phrasesUnitService.value.create(item.value));
+    item.value.phrase = settingsService.value.autoCorrectInput(item.value.phrase);
+    await (item.value.id ? phrasesUnitService.value.update(item.value) : await phrasesUnitService.value.create(item.value));
     showDialog.value = false;
   };
 </script>

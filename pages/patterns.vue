@@ -10,7 +10,7 @@
       <v-row justify="center" align="center">
         <v-col cols="12" md="3">
           <v-select
-            :items="settingsService.USROWSPERPAGEOPTIONS"
+            :items="settingsService.usrowsperpageoptions"
             v-model="patternsService.rows"
             label="Rows per page"
             style="width: 125px"
@@ -31,32 +31,32 @@
       :items-per-page="-1"
       hide-default-footer
       class="elevation-1"
-      item-key="ID"
+      item-key="id"
     >
-      <template v-slot:item.ACTIONS="{ item, index }">
+      <template v-slot:item.actions="{ item, index }">
         <v-tooltip text="Delete" location="top">
           <template v-slot:activator="{ props }">
-           <v-btn v-bind="props" icon="fa-trash" color="error" @click="deletePattern(item.ID)"></v-btn>
+           <v-btn v-bind="props" icon="fa-trash" color="error" @click="deletePattern(item.id)"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Edit" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.ID)"></v-btn>
+            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.id)"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Speak" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.PATTERN)" v-show="settingsService.selectedVoice"></v-btn>
+            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.pattern)" v-show="settingsService.selectedVoice"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Copy" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.PATTERN"></v-btn>
+            <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.pattern"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Google Pattern" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googlePattern(item.PATTERN)"></v-btn>
+            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googlePattern(item.pattern)"></v-btn>
           </template>
         </v-tooltip>
       </template>
@@ -65,7 +65,7 @@
       <v-row justify="center" align="center">
         <v-col cols="12" md="3">
           <v-select
-            :items="settingsService.USROWSPERPAGEOPTIONS"
+            :items="settingsService.usrowsperpageoptions"
             v-model="patternsService.rows"
             label="Rows per page"
             style="width: 125px"
@@ -92,12 +92,12 @@
   const detailId = ref(0);
 
   const headers = ref([
-    { title: 'ID', sortable: false, key: 'ID' },
-    { title: 'PATTERN', sortable: false, key: 'PATTERN' },
-    { title: 'TAGS', sortable: false, key: 'TAGS' },
-    { title: 'TITLE', sortable: false, key: 'TITLE' },
-    { title: 'URL', sortable: false, key: 'URL' },
-    { title: 'ACTIONS', sortable: false, key: 'ACTIONS' },
+    { title: 'id', sortable: false, key: 'id' },
+    { title: 'pattern', sortable: false, key: 'pattern' },
+    { title: 'tags', sortable: false, key: 'tags' },
+    { title: 'title', sortable: false, key: 'title' },
+    { title: 'url', sortable: false, key: 'url' },
+    { title: 'actions', sortable: false, key: 'actions' },
   ]);
   const pageCount = ref(1);
 

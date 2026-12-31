@@ -25,12 +25,12 @@
       hide-default-footer
       class="elevation-1"
       ref="sortableTable"
-      item-key="ID"
+      item-key="id"
     >
       <template v-slot:item.DD="{ item }">
         <v-btn v-show="settingsService.isSingleUnitPart && !wordsUnitService.filter" style="cursor: move" icon="fa-bars" class="sortHandle"></v-btn>
       </template>
-      <template v-slot:item.ACTIONS="{ item, index }">
+      <template v-slot:item.actions="{ item, index }">
         <v-tooltip text="Delete" location="top">
           <template v-slot:activator="{ props }">
             <v-btn v-bind="props" icon="fa-trash" color="error" @click="deleteWord(item)"></v-btn>
@@ -38,22 +38,22 @@
         </v-tooltip>
         <v-tooltip text="Edit" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.ID)"></v-btn>
+            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.id)"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Speak" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.WORD)" v-show="settingsService.selectedVoice"></v-btn>
+            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.word)" v-show="settingsService.selectedVoice"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Copy" location="top">
           <template v-slot:activator="{ props }">
-          <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.WORD"></v-btn>
+          <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.word"></v-btn>
             </template>
         </v-tooltip>
         <v-tooltip text="Google Word" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googleWord(item.WORD)"></v-btn>
+            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googleWord(item.word)"></v-btn>
           </template>
         </v-tooltip>
 <!--        <router-link :to="{ name: 'words-dict', params: { type: 'unit', index: index }}">-->
@@ -82,15 +82,15 @@
 
   const headers = ref([
     { title: '', sortable: false, key: 'DD' },
-    { title: 'ID', sortable: false, key: 'ID' },
-    { title: 'UNIT', sortable: false, key: 'UNITSTR' },
-    { title: 'PART', sortable: false, key: 'PARTSTR' },
-    { title: 'SEQNUM', sortable: false, key: 'SEQNUM' },
-    { title: 'WORDID', sortable: false, key: 'WORDID' },
-    { title: 'WORD', sortable: false, key: 'WORD' },
-    { title: 'NOTE', sortable: false, key: 'NOTE' },
-    { title: 'ACCURACY', sortable: false, key: 'ACCURACY' },
-    { title: 'ACTIONS', sortable: false, key: 'ACTIONS' },
+    { title: 'id', sortable: false, key: 'id' },
+    { title: 'unit', sortable: false, key: 'unitstr' },
+    { title: 'part', sortable: false, key: 'partstr' },
+    { title: 'seqnum', sortable: false, key: 'seqnum' },
+    { title: 'wordid', sortable: false, key: 'wordid' },
+    { title: 'word', sortable: false, key: 'word' },
+    { title: 'note', sortable: false, key: 'note' },
+    { title: 'accuracy', sortable: false, key: 'accuracy' },
+    { title: 'actions', sortable: false, key: 'actions' },
   ]);
 
   const onRefresh = async () => {
@@ -161,11 +161,11 @@
   };
 
   const getNotes = () => {
-    wordsUnitService.value.getNotes(ifEmpty, () => {}, () => {});
+    wordsUnitService.value.getNotes(wordsUnitService.value.ifEmpty, () => {}, () => {});
   };
 
   const clearNotes = () => {
-    wordsUnitService.value.clearNotes(ifEmpty, () => {}, () => {});
+    wordsUnitService.value.clearNotes(wordsUnitService.value.ifEmpty, () => {}, () => {});
   };
 
   const showDetailDialog = (id: number) => {

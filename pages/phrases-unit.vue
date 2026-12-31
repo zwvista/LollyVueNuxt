@@ -13,12 +13,12 @@
       hide-default-footer
       class="elevation-1"
       ref="sortableTable"
-      item-key="ID"
+      item-key="id"
     >
       <template v-slot:item.DD="{ item }">
         <v-btn v-show="settingsService.isSingleUnitPart && !phrasesUnitService.filter" style="cursor: move" icon class="sortHandle"><v-icon>fa-bars</v-icon></v-btn>
       </template>
-      <template v-slot:item.ACTIONS="{ item, index }">
+      <template v-slot:item.actions="{ item, index }">
         <v-tooltip text="Delete" location="top">
           <template v-slot:activator="{ props }">
             <v-btn v-bind="props" icon="fa-trash" color="error" @click="deletePhrase(item)"></v-btn>
@@ -26,23 +26,23 @@
         </v-tooltip>
         <v-tooltip text="Edit" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.ID)"></v-btn>
+            <v-btn v-bind="props" icon="fa-edit" color="info" @click.stop="showDetailDialog(item.id)"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Speak" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.PHRASE)" v-show="settingsService.selectedVoice"></v-btn>
+            <v-btn v-bind="props" icon="fa-volume-up" color="info" @click="settingsService.speak(item.phrase)" v-show="settingsService.selectedVoice"></v-btn>
           </template>
           <span>Speak</span>
         </v-tooltip>
         <v-tooltip text="Copy" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.PHRASE"></v-btn>
+            <v-btn v-bind="props" icon="fa-copy" color="info" v-clipboard:copy="item.phrase"></v-btn>
           </template>
         </v-tooltip>
         <v-tooltip text="Delete" location="top">
           <template v-slot:activator="{ props }">
-            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googlePhrase(item.PHRASE)"></v-btn>
+            <v-btn v-bind="props" icon="fa-brands fa-google" color="info" @click="googlePhrase(item.phrase)"></v-btn>
           </template>
           <span>Google Phrase</span>
         </v-tooltip>
@@ -63,14 +63,14 @@
 
   const headers = ref([
     { title: '', sortable: false, key: 'DD' },
-    { title: 'ID', sortable: false, key: 'ID' },
-    { title: 'UNIT', sortable: false, key: 'UNITSTR' },
-    { title: 'PART', sortable: false, key: 'PARTSTR' },
-    { title: 'SEQNUM', sortable: false, key: 'SEQNUM' },
-    { title: 'PHRASEID', sortable: false, key: 'PHRASEID' },
-    { title: 'PHRASE', sortable: false, key: 'PHRASE' },
-    { title: 'TRANSLATION', sortable: false, key: 'TRANSLATION' },
-    { title: 'ACTIONS', sortable: false, key: 'ACTIONS' },
+    { title: 'id', sortable: false, key: 'id' },
+    { title: 'unit', sortable: false, key: 'unitstr' },
+    { title: 'part', sortable: false, key: 'partstr' },
+    { title: 'seqnum', sortable: false, key: 'seqnum' },
+    { title: 'phraseid', sortable: false, key: 'phraseid' },
+    { title: 'phrase', sortable: false, key: 'phrase' },
+    { title: 'translation', sortable: false, key: 'translation' },
+    { title: 'actions', sortable: false, key: 'actions' },
   ]);
 
   const onRefresh = async () => {

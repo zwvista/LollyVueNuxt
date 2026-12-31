@@ -1,11 +1,11 @@
 <template>
   <v-dialog v-model="showDialog" max-width="750px">
     <v-card class="p-2">
-      <v-text-field label="ID" type="text" v-model="item.ID" disabled />
-      <v-text-field label="PATTERN" type="text" v-model="item.PATTERN" />
-      <v-text-field label="TAGS" type="text" v-model="item.TAGS" />
-      <v-text-field label="TITLE" type="text" v-model="item.TITLE" />
-      <v-text-field label="URL" type="text" v-model="item.URL" />
+      <v-text-field label="id" type="text" v-model="item.id" disabled />
+      <v-text-field label="pattern" type="text" v-model="item.pattern" />
+      <v-text-field label="tags" type="text" v-model="item.tags" />
+      <v-text-field label="title" type="text" v-model="item.title" />
+      <v-text-field label="url" type="text" v-model="item.url" />
       <v-card-actions>
         <v-spacer />
         <v-btn variant="elevated" color="info" @click="showDialog=false">Cancel</v-btn>
@@ -26,12 +26,12 @@
 
   const showDialog = defineModel();
   const {id} = defineProps({id: Number});
-  const itemOld = patternsService.value.patterns.find(value => value.ID === id);
+  const itemOld = patternsService.value.patterns.find(value => value.id === id);
   const item = ref(itemOld ? Object.create(itemOld) as MPattern : patternsService.value.newPattern());
 
   const save = async () => {
-    item.value.PATTERN = settingsService.value.autoCorrectInput(item.value.PATTERN);
-    await (item.value.ID ? patternsService.value.update(item.value) : patternsService.value.create(item.value));
+    item.value.pattern = settingsService.value.autoCorrectInput(item.value.pattern);
+    await (item.value.id ? patternsService.value.update(item.value) : patternsService.value.create(item.value));
     showDialog.value = false;
   };
 </script>

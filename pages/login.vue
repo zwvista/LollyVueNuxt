@@ -1,7 +1,7 @@
 <template>
   <v-container>
-    <v-text-field label="USERNAME:" class="col-4 form-control" v-model="loginService.item.USERNAME" />
-    <v-text-field label="PASSWORD:" type="password" v-model="loginService.item.PASSWORD" />
+    <v-text-field label="username:" class="col-4 form-control" v-model="loginService.item.username" />
+    <v-text-field label="password:" type="password" v-model="loginService.item.password" />
     <v-btn class="btn btn-primary" @click="login()">Login</v-btn>
   </v-container>
 </template>

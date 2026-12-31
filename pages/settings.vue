@@ -7,7 +7,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="lang" :model-value="settingsService.selectedLang" @update:model-value="onLangChange($event)"
-                    :items="settingsService.languages" :return-object="true" item-title="NAME" />
+                    :items="settingsService.languages" :return-object="true" item-title="name" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -16,7 +16,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="voice" :model-value="settingsService.selectedVoice" @update:model-value="onVoiceChange($event)"
-                    :items="settingsService.voices" :return-object="true" item-title="VOICENAME" />
+                    :items="settingsService.voices" :return-object="true" item-title="voicename" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -25,7 +25,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="dictReference" :model-value="settingsService.selectedDictReference" @update:model-value="onDictReferenceChange($event)"
-                    :items="settingsService.dictsReference" :return-object="true" item-title="NAME" />
+                    :items="settingsService.dictsReference" :return-object="true" item-title="name" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -34,7 +34,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="dictNote" :model-value="settingsService.selectedDictNote" @update:model-value="onDictNoteChange($event)"
-                    :items="settingsService.dictsNote" :return-object="true" item-title="NAME" />
+                    :items="settingsService.dictsNote" :return-object="true" item-title="name" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -43,7 +43,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="dictTranslation" :model-value="settingsService.selectedDictTranslation" @update:model-value="onDictTranslationChange($event)"
-                    :items="settingsService.dictsTranslation" :return-object="true" item-title="NAME" />
+                    :items="settingsService.dictsTranslation" :return-object="true" item-title="name" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -52,7 +52,7 @@
         </v-col>
         <v-col cols="8">
           <v-select id="textbook" :model-value="settingsService.selectedTextbook" @update:model-value="onTextbookChange($event)"
-                    :items="settingsService.textbooks" :return-object="true" item-title="NAME" />
+                    :items="settingsService.textbooks" :return-object="true" item-title="name" />
         </v-col>
       </v-row>
       <v-row class="mt-n10">
@@ -60,11 +60,11 @@
           <label>Unit:</label>
         </v-col>
         <v-col cols="4">
-          <v-select id="unitFrom" :model-value="settingsService.USUNITFROM" @update:model-value="onUnitFromChange($event)"
+          <v-select id="unitFrom" :model-value="settingsService.usunitfrom" @update:model-value="onUnitFromChange($event)"
                     :items="settingsService.units" item-title="label" />
         </v-col>
         <v-col cols="4">
-          <v-select id="partFrom" :disabled="toTypeIsUnit" :model-value="settingsService.USPARTFROM" @update:model-value="onPartFromChange($event)"
+          <v-select id="partFrom" :disabled="toTypeIsUnit" :model-value="settingsService.uspartfrom" @update:model-value="onPartFromChange($event)"
                     :items="settingsService.parts" item-title="label" />
         </v-col>
       </v-row>
@@ -74,11 +74,11 @@
                     :items="settingsService.toTypes" item-title="label" />
         </v-col>
         <v-col cols="4">
-          <v-select id="unitTo" :disabled="!toTypeIsTo" :model-value="settingsService.USUNITTO" @update:model-value="onUnitToChange($event)"
+          <v-select id="unitTo" :disabled="!toTypeIsTo" :model-value="settingsService.usunitto" @update:model-value="onUnitToChange($event)"
                     :items="settingsService.units" item-title="label" />
         </v-col>
         <v-col cols="4">
-          <v-select id="partTo" :disabled="!toTypeIsTo" :model-value="settingsService.USPARTTO" @update:model-value="onPartToChange($event)"
+          <v-select id="partTo" :disabled="!toTypeIsTo" :model-value="settingsService.uspartto" @update:model-value="onPartToChange($event)"
                     :items="settingsService.parts" item-title="label" />
         </v-col>
       </v-row>
